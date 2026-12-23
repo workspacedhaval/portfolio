@@ -1,0 +1,118 @@
+/** A technology key resolves to a brand icon in `components/ui/tech-icon.tsx`. */
+export type TechKey =
+  | "react"
+  | "nextjs"
+  | "svelte"
+  | "typescript"
+  | "javascript"
+  | "nodejs"
+  | "php"
+  | "reactnative"
+  | "mysql"
+  | "mongodb"
+  | "supabase"
+  | "firebase"
+  | "prisma"
+  | "docker";
+
+export interface Skill {
+  name: string;
+  tech: TechKey;
+}
+
+export interface SkillCategory {
+  id: string;
+  title: string;
+  skills: Skill[];
+}
+
+export interface ExperienceGroup {
+  heading: string;
+  points: string[];
+}
+
+export interface Experience {
+  id: string;
+  role: string;
+  company: string;
+  location: string;
+  /** Display string, e.g. "January 2024". */
+  start: string;
+  /** `null` means the role is current. */
+  end: string | null;
+  /** ISO month (YYYY-MM) used for the machine-readable <time> element. */
+  startIso: string;
+  endIso: string | null;
+  groups: ExperienceGroup[];
+}
+
+/** Abstract SVG motif for a case study. Never presented as a product screenshot. */
+export type ProjectMotif = "charge" | "migration" | "refactor" | "facets" | "broadcast" | "matrix";
+
+/** A real product screenshot in `public/`. Never add a mock-up or a generated image here. */
+export interface ProjectScreenshot {
+  /** Path from `public/`, e.g. "/projects/ezarev.webp". */
+  src: string;
+  /** What the screen shows, for people who cannot see it. */
+  alt: string;
+}
+
+export interface ProjectLinks {
+  live?: string;
+  repo?: string;
+}
+
+/**
+ * Disciplines listed on the case study page. Assign one only when the
+ * project's real description or stack supports it.
+ */
+export type ProjectKind = "web" | "mobile" | "fullstack" | "api" | "performance";
+
+export interface Project {
+  /** Stable id, also used for DOM ids. */
+  id: string;
+  /** URL segment for the case study page: /projects/[slug]. */
+  slug: string;
+  title: string;
+  /** Short editorial label, e.g. "Live Streaming · Video Chat". */
+  category: string;
+  description: string;
+  /** One or two sentences for the project slider. Condense `description`; never add claims it does not make. */
+  summary?: string;
+  /**
+   * Optional bullet list for the case study page. Only restate work that the
+   * description already states; never add results, metrics or claims.
+   */
+  highlights?: string[];
+  tags: string[];
+  kinds: ProjectKind[];
+  motif: ProjectMotif;
+  /** Replaces the abstract motif everywhere the project is shown. */
+  screenshot?: ProjectScreenshot;
+  /** Accent tint that gives each case study its own identity. */
+  accent: string;
+  /** Leave empty until a real, public URL exists. Only links that are set render. */
+  links: ProjectLinks;
+}
+
+export interface Service {
+  /** Also decides which layers light up in `stack-diagram.tsx`. */
+  id: string;
+  title: string;
+  description: string;
+  /** Technologies shown as icons. Only ones listed in `skills.ts`. */
+  tech: TechKey[];
+  /** Slug of a project that involved this kind of work. */
+  project?: string;
+}
+
+export interface ApproachStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface NavItem {
+  id: string;
+  label: string;
+}
