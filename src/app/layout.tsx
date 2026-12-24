@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@/components/analytics/analytics";
+import { CookieConsent } from "@/components/analytics/cookie-consent";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -46,6 +48,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const { gaId } = siteConfig.analytics;
   return (
     <html
       lang="en"
@@ -63,6 +66,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        {gaId ? (
+          <>
+            <Analytics gaId={gaId} />
+            <CookieConsent />
+          </>
+        ) : null}
         <MotionProvider>{children}</MotionProvider>
         <div aria-hidden className="grain pointer-events-none fixed inset-0 z-[70]" />
       </body>

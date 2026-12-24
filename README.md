@@ -16,6 +16,7 @@ npm run dev                  # http://localhost:3000
 | `npm run build`           | Production build (fully prerendered) |
 | `npm start`               | Serve the production build           |
 | `npm run lint`            | ESLint (Next.js core-web-vitals + TS) |
+| `npm test`                | Consent, analytics and contact form tests (Vitest) |
 | `npx tsc --noEmit`        | Type-check                           |
 
 ## Configuration
@@ -29,6 +30,7 @@ Anything left empty is **not rendered**: no placeholder or broken links.
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Contact links                                               |
 | `NEXT_PUBLIC_GITHUB_URL`    | Contact section, footer, JSON-LD `sameAs`                   |
 | `NEXT_PUBLIC_LINKEDIN_URL`  | Contact section, footer, JSON-LD `sameAs`                   |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 (`G-…`). Empty: no tracking, no cookie banner. Set it for production only |
 | `NEXT_PUBLIC_API_BASE_URL`  | Contact form API base, `/api` by default                    |
 | `MONGODB_URL`               | Server only. Stores contact messages                       |
 | `EMAIL_USER`, `EMAIL_PASS`  | Server only. Gmail address and app password for sending    |
@@ -49,6 +51,21 @@ Content is data-driven:
 - Social cards share one design, `src/lib/og-card.tsx`, and are generated at build time.
 - `noindex: true` on a project keeps its page and card on the site, but out of search results and the sitemap.
 - `NEXT_PUBLIC_SITE_URL` is read at build time, so rebuild after changing it.
+
+## Analytics
+
+Google Analytics 4 through `@next/third-parties` (pinned to the installed Next.js version; upgrade them together).
+
+- **Consent first.** Google's script is not requested and no analytics cookie is set until the visitor accepts. The choice is
+  kept in `localStorage` for about six months (`src/lib/consent.ts`) and can be changed from "Cookie settings" in the footer.
+  Rejecting later turns tracking off at once and deletes the `_ga` cookies. On phones the question appears after the hero.
+- **Privacy policy** (`/privacy`, `src/app/privacy/page.tsx`) describes exactly what this code does. Update it, and its date,
+  whenever tracking, the contact form or a service behind them changes.
+- **Page views** come from GA4 itself, client-side navigation included. In GA4, turn on Enhanced measurement →
+  "Page changes based on browser history events", and do not send page views from code.
+- **`contact_form_submit`** is sent after the API confirms a message was saved. Events are listed in `src/lib/analytics.ts` and
+  take no parameters, so names, emails and messages cannot reach Google. Also turn off "Form interactions" in Enhanced
+  measurement, and leave "User-provided data collection" off.
 
 ## Contact form
 

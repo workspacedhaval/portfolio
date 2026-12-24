@@ -76,6 +76,17 @@
   --animate-pulse-dot: pulse-dot 2.4s ease-out infinite;
 }
 
+/* On small screens the cookie bar spans the bottom edge. Extra room at the end of the page
+   keeps the footer reachable, and focused links scroll clear of the bar. */
+@media (max-width: 47.99rem) {
+  html:has([data-cookie-prompt]) {
+    scroll-padding-bottom: 8rem;
+  }
+  html:has([data-cookie-prompt]) body {
+    padding-bottom: 8rem;
+  }
+}
+
 /* Hero entrance runs in CSS so the LCP heading paints without waiting for JS. */
 @keyframes rise {
   from {

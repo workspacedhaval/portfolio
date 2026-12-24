@@ -1,5 +1,7 @@
 import { ArrowUp } from "lucide-react";
 import { cacheLife } from "next/cache";
+import Link from "next/link";
+import { CookieSettingsButton } from "@/components/analytics/cookie-settings-button";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/config/site";
 import { navItems } from "@/data/navigation";
@@ -71,10 +73,16 @@ export function Footer() {
         className="mt-16 text-center font-display text-[15.2vw] leading-[0.8] font-extralight tracking-[-0.07em] whitespace-nowrap text-foreground/[0.07] select-none before:content-[attr(data-wordmark)] md:mt-20"
       />
 
-      <Container className="relative mt-6 flex flex-col gap-2 border-t border-line pt-6 pb-8 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+      <Container className="relative mt-6 flex flex-col gap-2 border-t border-line pt-6 pb-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <p>
           © <CurrentYear /> {siteConfig.name}. All rights reserved.
         </p>
+        <div className="flex gap-6 text-foreground/85">
+          <Link href="/privacy" className="link-draw inline-flex min-h-11 items-center">
+            Privacy policy
+          </Link>
+          {siteConfig.analytics.gaId ? <CookieSettingsButton className="link-draw min-h-11" /> : null}
+        </div>
         <p className="font-mono">Built with Next.js, TypeScript &amp; Tailwind CSS</p>
       </Container>
     </footer>

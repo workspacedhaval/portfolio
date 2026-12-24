@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { trackEvent } from "@/lib/analytics";
 import { CONTACT_FIELD_LIMITS, contactSchema, type ContactValues } from "@/lib/contact";
 import { submitContact } from "@/lib/contact-api";
 import { EASE_PREMIUM } from "@/lib/motion";
@@ -124,6 +125,7 @@ export function ContactForm({ email, owner }: { email: string | null; owner: str
     if (result.success) {
       reset();
       setStatus({ state: "success", message: result.message });
+      trackEvent("contact_form_submit");
       return;
     }
     for (const field of ["message", "email", "name"] as const) {

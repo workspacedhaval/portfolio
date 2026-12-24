@@ -11,6 +11,12 @@ const clean = (value: string | undefined) => {
   return trimmed ? trimmed : null;
 };
 
+/** The ID is placed inside an inline script, so anything that is not a GA4 Measurement ID is ignored. */
+const measurementId = (value: string | undefined) => {
+  const id = clean(value);
+  return id && /^G-[A-Z0-9]+$/.test(id) ? id : null;
+};
+
 /** The live site, used when NEXT_PUBLIC_SITE_URL is not set, so a missing variable cannot break canonical URLs. */
 const PRODUCTION_SITE_URL = "https://dhavalparmar.netlify.app";
 
@@ -44,6 +50,10 @@ export const siteConfig = {
   ],
   contact: {
     email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+  },
+  analytics: {
+    /** Without an ID there is no tracking, and so no cookie banner. */
+    gaId: measurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID),
   },
   social: {
     github: clean(process.env.NEXT_PUBLIC_GITHUB_URL),
