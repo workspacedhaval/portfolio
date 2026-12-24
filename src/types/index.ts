@@ -84,6 +84,12 @@ export interface Project {
    * description already states; never add results, metrics or claims.
    */
   highlights?: string[];
+  /** Search result text. The site name is added to the title. State only what `description` and `tags` support. */
+  seo: { title: string; description: string };
+  /** Keeps the page out of search results and the sitemap. It stays public and linked on the site. */
+  noindex?: boolean;
+  /** ISO date of the last content change, used in the sitemap. */
+  updatedAt: string;
   tags: string[];
   kinds: ProjectKind[];
   motif: ProjectMotif;

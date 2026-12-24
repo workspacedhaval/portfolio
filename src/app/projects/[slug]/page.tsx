@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
+import { JsonLd } from "@/components/json-ld";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { Reveal } from "@/components/motion/reveal";
@@ -13,6 +14,7 @@ import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/config/site";
 import { projectKindLabels, projects } from "@/data/projects";
 import { formatIndex, getAdjacentProjects, getProjectBySlug, getProjectNumber } from "@/lib/projects";
+import { pageMetadata, projectJsonLd } from "@/lib/seo";
 
 type Params = Promise<{ slug: string }>;
 
@@ -23,15 +25,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const project = getProjectBySlug((await params).slug);
   if (!project) return {};
-  const path = `/projects/${project.slug}`;
-  const title = `${project.title} — Case study`;
-  return {
-    title,
-    description: project.description,
-    alternates: { canonical: path },
-    openGraph: { type: "article", url: path, title, description: project.description },
-    twitter: { card: "summary_large_image", title, description: project.description },
-  };
+  return pageMetadata({
+    path: `/projects/${project.slug}`,
+    title: `${project.seo.title} | ${siteConfig.name}`,
+    description: project.seo.description,
+    keywords: [project.title, ...project.tags, siteConfig.name],
+    type: "article",
+    noindex: project.noindex,
+  });
 }
 
 export default async function CaseStudyPage({ params }: { params: Params }) {
@@ -41,24 +42,12 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
   const { prev, next } = getAdjacentProjects(project);
   const { live, repo } = project.links;
   const style = { "--accent-project": project.accent } as CSSProperties;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: project.title,
-    description: project.description,
-    keywords: project.tags.join(", "),
-    url: `${siteConfig.url}/projects/${project.slug}`,
-    author: { "@type": "Person", name: siteConfig.name },
-  };
 
   return (
     <>
       <Navbar />
       <main id="main" style={style} className="relative overflow-x-clip">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={projectJsonLd(project)} />
 
         {/* Header */}
         <section id="home" aria-labelledby="case-title" className="relative pt-32 pb-16 md:pt-40 md:pb-24">
@@ -118,8 +107,11 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         </section>
 
         {/* Details */}
-        <section aria-label="Project details" className="pb-24 md:pb-36">
+        <section aria-labelledby="details-title" className="pb-24 md:pb-36">
           <Container>
+            <h2 id="details-title" className="sr-only">
+              Project details
+            </h2>
             <dl className="grid border-t border-line md:grid-cols-12">
               {project.highlights?.length ? (
                 <Reveal className="border-b border-line py-10 md:col-span-12 md:grid md:grid-cols-12 md:gap-8 md:py-14">

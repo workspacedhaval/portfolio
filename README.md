@@ -25,7 +25,7 @@ Anything left empty is **not rendered**: no placeholder or broken links.
 
 | Variable                    | Used for                                                   |
 | --------------------------- | ---------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`      | Canonical URL, Open Graph, sitemap, robots                  |
+| `NEXT_PUBLIC_SITE_URL`      | Canonical URL, Open Graph, sitemap, robots, JSON-LD. Defaults to the live domain in `site.ts` |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Contact links                                               |
 | `NEXT_PUBLIC_GITHUB_URL`    | Contact section, footer, JSON-LD `sameAs`                   |
 | `NEXT_PUBLIC_LINKEDIN_URL`  | Contact section, footer, JSON-LD `sameAs`                   |
@@ -39,6 +39,16 @@ Content is data-driven:
 - `src/data/projects.ts`: projects. Add real `links.live` / `links.repo` URLs and the case study page shows them. Add a real
   `screenshot` (file in `public/`, plus alt text) and it replaces the abstract visual in the slider and case study.
 - `src/data/experience.ts`, `skills.ts`, `services.ts`, `approach.ts`, `about.ts`, `navigation.ts`
+
+## SEO
+
+- `src/lib/seo.ts` builds page metadata (`pageMetadata`) and JSON-LD: WebSite, ProfilePage and Person on the home page;
+  CreativeWork and BreadcrumbList on case studies.
+- Site title, description and keywords are in `src/config/site.ts`. Each project has its own `seo` text in `src/data/projects.ts`.
+- Set `updatedAt` (in the same two files) when content changes: it is the sitemap's `lastmod`.
+- Social cards share one design, `src/lib/og-card.tsx`, and are generated at build time.
+- `noindex: true` on a project keeps its page and card on the site, but out of search results and the sitemap.
+- `NEXT_PUBLIC_SITE_URL` is read at build time, so rebuild after changing it.
 
 ## Contact form
 

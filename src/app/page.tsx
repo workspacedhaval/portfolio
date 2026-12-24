@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
@@ -10,10 +12,21 @@ import { Hero } from "@/components/sections/hero/hero";
 import { Projects } from "@/components/sections/projects/projects";
 import { Services } from "@/components/sections/services";
 import { Skills } from "@/components/sections/skills";
+import { siteConfig } from "@/config/site";
+import { homeJsonLd, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  title: siteConfig.title,
+  description: siteConfig.description,
+  keywords: siteConfig.keywords,
+  type: "website",
+});
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={homeJsonLd()} />
       <ScrollProgress />
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">

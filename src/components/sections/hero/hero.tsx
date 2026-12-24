@@ -46,7 +46,7 @@ export function Hero() {
             className="mt-8 max-w-md animate-rise text-lg leading-relaxed text-pretty text-muted-foreground"
             style={rise(4)}
           >
-            I&apos;m Dhaval, a Full Stack Developer. I build web and mobile products end to end, with the{" "}
+            I&apos;m Dhaval Parmar, a Full Stack Developer in Surat, India. I build web and mobile products end to end, with the{" "}
             {/* Pointing at a word lights up its ring in the orbit */}
             <span data-rings="0" className={ringWord}>
               frontend

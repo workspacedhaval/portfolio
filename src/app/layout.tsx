@@ -26,31 +26,15 @@ const jetbrainsMono = JetBrains_Mono({
   preload: false,
 });
 
+/** Defaults for every route, including the 404 page. Indexable pages add the rest with `pageMetadata`. */
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: {
-    default: siteConfig.title,
-    template: `%s · ${siteConfig.name}`,
-  },
+  title: { default: siteConfig.title, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
-  keywords: [...siteConfig.keywords],
+  applicationName: siteConfig.name,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "/",
-    siteName: `${siteConfig.name} — Portfolio`,
-    title: siteConfig.title,
-    description: siteConfig.description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
-  },
-  robots: { index: true, follow: true },
+  publisher: siteConfig.name,
   formatDetection: { telephone: false, email: false, address: false },
 };
 
@@ -58,27 +42,6 @@ export const viewport: Viewport = {
   themeColor: "#050505",
   colorScheme: "dark",
 };
-
-function PersonJsonLd() {
-  const sameAs = [siteConfig.social.github, siteConfig.social.linkedin].filter(Boolean);
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: siteConfig.name,
-    jobTitle: siteConfig.role,
-    url: siteConfig.url,
-    address: { "@type": "PostalAddress", addressLocality: "Surat", addressCountry: "IN" },
-    knowsAbout: ["React.js", "Next.js", "Node.js", "TypeScript", "React Native", "MySQL", "MongoDB", "Supabase"],
-    ...(sameAs.length > 0 ? { sameAs } : {}),
-  };
-  return (
-    <script
-      type="application/ld+json"
-      // Static, build-time data only; `<` is escaped so the JSON can never close the script tag.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
-    />
-  );
-}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -100,7 +63,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <MotionProvider>{children}</MotionProvider>
         <div aria-hidden className="grain pointer-events-none fixed inset-0 z-[70]" />
-        <PersonJsonLd />
       </body>
     </html>
   );

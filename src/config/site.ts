@@ -11,28 +11,36 @@ const clean = (value: string | undefined) => {
   return trimmed ? trimmed : null;
 };
 
-const siteUrl = (clean(process.env.NEXT_PUBLIC_SITE_URL) ?? "http://localhost:3000").replace(/\/$/, "");
+/** The live site, used when NEXT_PUBLIC_SITE_URL is not set, so a missing variable cannot break canonical URLs. */
+const PRODUCTION_SITE_URL = "https://dhavalparmar.netlify.app";
+
+/** Origin only, so a trailing slash or path in the variable cannot break canonical URLs. */
+const siteUrl = new URL(clean(process.env.NEXT_PUBLIC_SITE_URL) ?? PRODUCTION_SITE_URL).origin;
 
 export const siteConfig = {
   name: "Dhaval Parmar",
-  shortName: "DP",
   role: "Full Stack Developer",
   location: "Surat, India",
   url: siteUrl,
-  title: "Dhaval Parmar — Full Stack Developer",
+  title: "Dhaval Parmar | Full Stack Developer | React.js & Next.js Developer",
   description:
-    "Full Stack Developer building scalable web applications, high-performance digital products and seamless user experiences with React.js, Next.js, Node.js and modern databases.",
+    "Dhaval Parmar is a Full Stack Developer specializing in React.js, Next.js, Node.js and React Native, building scalable web applications, mobile apps and high-performance digital products.",
+  /** ISO date of the last meaningful home page content change. Used in the sitemap and structured data. */
+  updatedAt: "2026-12-24",
   keywords: [
+    "Dhaval Parmar",
     "Full Stack Developer",
+    "Full Stack Developer in Surat",
     "React.js Developer",
     "Next.js Developer",
-    "Node.js",
-    "TypeScript",
-    "React Native",
-    "Supabase",
+    "Node.js Developer",
+    "React Native Developer",
+    "JavaScript Developer",
+    "TypeScript Developer",
+    "Backend API Development",
     "Web Application Development",
-    "Surat",
-    "India",
+    "Mobile Application Development",
+    "Full Stack Web Development",
   ],
   contact: {
     email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL),

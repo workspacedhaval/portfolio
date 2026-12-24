@@ -1,5 +1,12 @@
 import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+/** Next.js adds `noindex` to 404 responses itself. */
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This page does not exist or has moved.",
+};
 
 export default function NotFound() {
   return (
