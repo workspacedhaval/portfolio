@@ -18,7 +18,7 @@ const measurementId = (value: string | undefined) => {
 };
 
 /** The live site, used when NEXT_PUBLIC_SITE_URL is not set, so a missing variable cannot break canonical URLs. */
-const PRODUCTION_SITE_URL = "https://dhavalparmar.netlify.app";
+const PRODUCTION_SITE_URL = "https://dhavalparmar.vercel.app";
 
 /** Origin only, so a trailing slash or path in the variable cannot break canonical URLs. */
 const siteUrl = new URL(clean(process.env.NEXT_PUBLIC_SITE_URL) ?? PRODUCTION_SITE_URL).origin;

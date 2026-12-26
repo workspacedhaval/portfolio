@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
  * Every statement here describes what the code does today. When the contact form, analytics
  * or a service behind them changes, change this page and its date too.
  */
-const updated = { iso: "2026-12-24", label: "24 December 2026" };
+const updated = { iso: "2026-12-26", label: "26 December 2026" };
 
 export const metadata: Metadata = pageMetadata({
   path: "/privacy",
@@ -162,7 +162,7 @@ export default function PrivacyPage() {
             <p>These companies handle data for this site, under their own terms, and may do so outside your country:</p>
             <ul>
               <li>
-                <External href="https://www.netlify.com/privacy/">Netlify</External> hosts the site and, like any host, processes
+                <External href="https://vercel.com/legal/privacy-policy">Vercel</External> hosts the site and, like any host, processes
                 technical details of each visit, such as your IP address.
               </li>
               <li>
