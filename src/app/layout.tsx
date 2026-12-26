@@ -37,8 +37,13 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
-  /** Google Search Console ownership. Keep it: removing the tag can end the verification. */
-  verification: { google: "ic3OIByqt1X1XLVdvxdMqQW2BODxOB6B09c1bw32dnk" },
+  /** Google Search Console ownership. Keep both: removing a tag can end that property's verification. */
+  verification: {
+    google: [
+      "ic3OIByqt1X1XLVdvxdMqQW2BODxOB6B09c1bw32dnk", // dhavalparmar.netlify.app
+      "FaWUiMu6c9M3dGTwdJE9SU8e4qFlfx-7_gFpicZSD_E", // dhavalparmar.vercel.app
+    ],
+  },
   formatDetection: { telephone: false, email: false, address: false },
 };
 
