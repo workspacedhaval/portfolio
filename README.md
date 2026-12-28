@@ -94,6 +94,7 @@ src/
   config/site.ts  name, role, URLs, contact (env-driven)
   data/           all section content
   types/          shared types
+  proxy.ts        returns a 404 status for unknown project URLs
   lib/            utils (cn), contact schema + API client, motion tokens, `models/` (Mongoose), `server/` (database, email, rate limit)
   hooks/          useActiveSection, useScrolled
   components/

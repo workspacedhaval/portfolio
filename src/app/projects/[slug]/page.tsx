@@ -76,7 +76,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                   {project.title}
                 </h1>
                 <p className="mt-8 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground animate-rise">
-                  {project.description}
+                  {project.intro}
                 </p>
               </div>
 
@@ -107,16 +107,13 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         </section>
 
         {/* Details */}
-        <section aria-labelledby="details-title" className="pb-24 md:pb-36">
+        <section aria-label="Project details" className="pb-24 md:pb-36">
           <Container>
-            <h2 id="details-title" className="sr-only">
-              Project details
-            </h2>
-            <dl className="grid border-t border-line md:grid-cols-12">
+            <div className="grid border-t border-line md:grid-cols-12">
               {project.highlights?.length ? (
                 <Reveal className="border-b border-line py-10 md:col-span-12 md:grid md:grid-cols-12 md:gap-8 md:py-14">
-                  <dt className="meta md:col-span-4">What the project involved</dt>
-                  <dd className="mt-6 md:col-span-8 md:mt-0">
+                  <h2 className="meta md:col-span-4">What the project involved</h2>
+                  <div className="mt-6 md:col-span-8 md:mt-0">
                     <ol className="divide-y divide-line border-y border-line">
                       {project.highlights.map((item, i) => (
                         <li key={item} className="flex gap-5 py-5 text-lg leading-relaxed text-foreground/90">
@@ -127,36 +124,36 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                         </li>
                       ))}
                     </ol>
-                  </dd>
+                  </div>
                 </Reveal>
               ) : null}
 
               <Reveal className="border-b border-line py-10 md:col-span-12 md:grid md:grid-cols-12 md:gap-8 md:py-14">
-                <dt className="meta md:col-span-4">Technologies used</dt>
-                <dd className="mt-6 md:col-span-8 md:mt-0">
+                <h2 className="meta md:col-span-4">Technologies used</h2>
+                <div className="mt-6 md:col-span-8 md:mt-0">
                   <ul className="flex flex-wrap gap-x-8 gap-y-3 font-display text-[clamp(1.4rem,2.6vw,2.1rem)] font-light tracking-[-0.03em]">
                     {project.tags.map((tag) => (
                       <li key={tag}>{tag}</li>
                     ))}
                   </ul>
-                </dd>
+                </div>
               </Reveal>
 
               <Reveal className="border-b border-line py-10 md:col-span-12 md:grid md:grid-cols-12 md:gap-8 md:py-14">
-                <dt className="meta md:col-span-4">Discipline</dt>
-                <dd className="mt-6 md:col-span-8 md:mt-0">
+                <h2 className="meta md:col-span-4">Discipline</h2>
+                <div className="mt-6 md:col-span-8 md:mt-0">
                   <ul className="flex flex-wrap gap-x-6 gap-y-2 text-muted-foreground">
                     {project.kinds.map((kind) => (
                       <li key={kind}>{projectKindLabels[kind]}</li>
                     ))}
                   </ul>
-                </dd>
+                </div>
               </Reveal>
 
               {live || repo ? (
                 <Reveal className="border-b border-line py-10 md:col-span-12 md:grid md:grid-cols-12 md:gap-8 md:py-14">
-                  <dt className="meta md:col-span-4">Links</dt>
-                  <dd className="mt-6 flex flex-wrap gap-8 md:col-span-8 md:mt-0">
+                  <h2 className="meta md:col-span-4">Links</h2>
+                  <div className="mt-6 flex flex-wrap gap-8 md:col-span-8 md:mt-0">
                     {live ? (
                       <a href={live} target="_blank" rel="noopener noreferrer" className="link-draw inline-flex min-h-11 items-center gap-1.5">
                         Visit {project.title}
@@ -171,10 +168,10 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                         <span className="sr-only">(opens in a new tab)</span>
                       </a>
                     ) : null}
-                  </dd>
+                  </div>
                 </Reveal>
               ) : null}
-            </dl>
+            </div>
 
             {/* Prev / next */}
             <nav aria-label="More projects" className="mt-20 grid gap-px border-y border-line sm:grid-cols-2 md:mt-28">

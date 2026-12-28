@@ -58,6 +58,7 @@ export function getSiteUpdatedAt(): string {
 const personId = `${siteConfig.url}/#person`;
 const websiteId = `${siteConfig.url}/#website`;
 
+/** The full profile, for the home page, which shows all of it. */
 function personNode() {
   const sameAs = [siteConfig.social.github, siteConfig.social.linkedin].filter((url) => url !== null);
   return {
@@ -111,6 +112,9 @@ export function homeJsonLd() {
 }
 
 /**
+ * Limited to what the page shows: `description` is built from the visible text, and the author
+ * and website are named but not described, which the home page does under the same `@id`.
+ *
  * CreativeWork describes the case study itself. SoftwareApplication is not used: Google
  * expects an offer and a rating with it, and there are none to state.
  */
@@ -124,7 +128,7 @@ export function projectJsonLd(project: Project) {
         "@id": `${url}#case-study`,
         name: project.title,
         headline: project.seo.title,
-        description: project.description,
+        description: [project.intro, ...(project.highlights ?? [])].join(" "),
         genre: project.category,
         keywords: project.tags.join(", "),
         url,
@@ -141,8 +145,8 @@ export function projectJsonLd(project: Project) {
           { "@type": "ListItem", position: 2, name: project.title, item: url },
         ],
       },
-      websiteNode(),
-      personNode(),
+      { "@type": "WebSite", "@id": websiteId, name: siteConfig.name, url: siteConfig.url },
+      { "@type": "Person", "@id": personId, name: siteConfig.name, jobTitle: siteConfig.role, url: siteConfig.url },
     ],
   };
 }

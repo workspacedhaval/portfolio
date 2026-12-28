@@ -76,12 +76,15 @@ export interface Project {
   title: string;
   /** Short editorial label, e.g. "Live Streaming · Video Chat". */
   category: string;
+  /** The full account and the source for every other text about the project. Not rendered itself. */
   description: string;
+  /** Opening line of the case study page. Says what the project is; `highlights` below it say what was done. Structured data uses both. */
+  intro: string;
   /** One or two sentences for the project slider. Condense `description`; never add claims it does not make. */
   summary?: string;
   /**
    * Optional bullet list for the case study page. Only restate work that the
-   * description already states; never add results, metrics or claims.
+   * description already states, without repeating `intro`; never add results, metrics or claims.
    */
   highlights?: string[];
   /** Search result text. The site name is added to the title. State only what `description` and `tags` support. */

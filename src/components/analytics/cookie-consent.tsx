@@ -92,10 +92,11 @@ export function CookieConsent() {
       className="fixed inset-x-0 bottom-0 z-40 max-h-[calc(100dvh-5rem)] animate-rise overflow-y-auto rounded-t-lg border-t border-line-strong bg-card/95 px-5 py-3 shadow-[0_-16px_40px_-20px_#000] outline-none backdrop-blur-md [animation-duration:0.7s] md:right-5 md:bottom-5 md:left-auto md:w-[25rem] md:rounded-lg md:border md:p-6"
     >
       <div className={cn("flex items-start justify-between gap-4", settingsOpen ? "pt-2 md:pt-0" : "max-md:sr-only")}>
-        <h2 id="cookie-title" className="flex items-center gap-3 font-display text-xl leading-tight font-light tracking-[-0.02em]">
+        {/* Not a heading: it would come before the page's own h1. It still names the region. */}
+        <p id="cookie-title" className="flex items-center gap-3 font-display text-xl leading-tight font-light tracking-[-0.02em]">
           <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-primary" />
           {settingsOpen ? "Cookie settings" : "Analytics cookies"}
-        </h2>
+        </p>
         {settingsOpen ? (
           <button
             type="button"
