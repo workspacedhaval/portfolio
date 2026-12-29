@@ -18,6 +18,9 @@ import { pageMetadata, projectJsonLd } from "@/lib/seo";
 
 type Params = Promise<{ slug: string }>;
 
+const row = "border-b border-line py-10 md:col-span-12 md:grid md:grid-cols-12 md:gap-8 md:py-14";
+const prose = "max-w-2xl space-y-5 text-lg leading-relaxed text-pretty text-muted-foreground";
+
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
@@ -41,6 +44,12 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
   const { prev, next } = getAdjacentProjects(project);
   const { live, repo } = project.links;
+  const { caseStudy } = project;
+  /** Case study features start with a short label and a colon; plain highlights have neither. */
+  const points = (caseStudy?.features ?? project.highlights ?? []).map((item) => {
+    const colon = caseStudy ? item.indexOf(": ") : -1;
+    return colon === -1 ? { label: null, text: item } : { label: item.slice(0, colon), text: item.slice(colon + 2) };
+  });
   const style = { "--accent-project": project.accent } as CSSProperties;
 
   return (
@@ -110,17 +119,31 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
         <section aria-label="Project details" className="pb-24 md:pb-36">
           <Container>
             <div className="grid border-t border-line md:grid-cols-12">
-              {project.highlights?.length ? (
-                <Reveal className="border-b border-line py-10 md:col-span-12 md:grid md:grid-cols-12 md:gap-8 md:py-14">
-                  <h2 className="meta md:col-span-4">What the project involved</h2>
+              {caseStudy ? (
+                <Reveal className={row}>
+                  <h2 className="meta md:col-span-4">Problem statement</h2>
+                  <div className={`mt-6 md:col-span-8 md:mt-0 ${prose}`}>
+                    {caseStudy.problem.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </Reveal>
+              ) : null}
+
+              {points.length ? (
+                <Reveal className={row}>
+                  <h2 className="meta md:col-span-4">{caseStudy ? "Key features" : "What the project involved"}</h2>
                   <div className="mt-6 md:col-span-8 md:mt-0">
                     <ol className="divide-y divide-line border-y border-line">
-                      {project.highlights.map((item, i) => (
-                        <li key={item} className="flex gap-5 py-5 text-lg leading-relaxed text-foreground/90">
+                      {points.map(({ label, text }, i) => (
+                        <li key={text} className="flex gap-5 py-5 text-lg leading-relaxed text-foreground/90">
                           <span className="meta pt-1.5" style={{ color: project.accent }}>
                             {formatIndex(i + 1)}
                           </span>
-                          {item}
+                          <span>
+                            {label ? <strong className="font-medium text-foreground">{label}: </strong> : null}
+                            {text}
+                          </span>
                         </li>
                       ))}
                     </ol>
@@ -128,9 +151,10 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                 </Reveal>
               ) : null}
 
-              <Reveal className="border-b border-line py-10 md:col-span-12 md:grid md:grid-cols-12 md:gap-8 md:py-14">
-                <h2 className="meta md:col-span-4">Technologies used</h2>
+              <Reveal className={row}>
+                <h2 className="meta md:col-span-4">{caseStudy ? "Tech stack" : "Technologies used"}</h2>
                 <div className="mt-6 md:col-span-8 md:mt-0">
+                  {caseStudy ? <p className={`mb-8 ${prose}`}>{caseStudy.stack}</p> : null}
                   <ul className="flex flex-wrap gap-x-8 gap-y-3 font-display text-[clamp(1.4rem,2.6vw,2.1rem)] font-light tracking-[-0.03em]">
                     {project.tags.map((tag) => (
                       <li key={tag}>{tag}</li>
@@ -139,7 +163,17 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                 </div>
               </Reveal>
 
-              <Reveal className="border-b border-line py-10 md:col-span-12 md:grid md:grid-cols-12 md:gap-8 md:py-14">
+              {caseStudy ? (
+                <Reveal className={row}>
+                  <h2 className="meta md:col-span-4">Architecture and my role</h2>
+                  <div className={`mt-6 md:col-span-8 md:mt-0 ${prose}`}>
+                    <p>{caseStudy.architecture}</p>
+                    <p>{caseStudy.role}</p>
+                  </div>
+                </Reveal>
+              ) : null}
+
+              <Reveal className={row}>
                 <h2 className="meta md:col-span-4">Discipline</h2>
                 <div className="mt-6 md:col-span-8 md:mt-0">
                   <ul className="flex flex-wrap gap-x-6 gap-y-2 text-muted-foreground">
@@ -151,7 +185,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
               </Reveal>
 
               {live || repo ? (
-                <Reveal className="border-b border-line py-10 md:col-span-12 md:grid md:grid-cols-12 md:gap-8 md:py-14">
+                <Reveal className={row}>
                   <h2 className="meta md:col-span-4">Links</h2>
                   <div className="mt-6 flex flex-wrap gap-8 md:col-span-8 md:mt-0">
                     {live ? (

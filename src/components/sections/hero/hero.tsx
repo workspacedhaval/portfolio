@@ -1,6 +1,7 @@
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Container } from "@/components/ui/container";
+import { siteConfig } from "@/config/site";
 import { StackOrrery } from "@/components/sections/hero/stack-orrery";
 
 /** Staggered CSS entrance: no JS needed, so the LCP heading paints immediately. */
@@ -31,20 +32,31 @@ export function Hero() {
             id="hero-title"
             className="mt-6 font-display text-[clamp(2.75rem,6.2vw,5.6rem)] leading-[0.92] font-light tracking-[-0.045em] text-balance"
           >
-            <span className="block animate-rise" style={rise(1)}>
-              Building <span className="accent-serif text-primary">digital</span>
-            </span>
+            {/* Name and role lead the page's main heading for search engines; styled as a kicker so the headline keeps its weight. */}
+            <span
+              className="meta mb-5 block animate-rise text-[0.72rem] leading-relaxed font-normal text-pretty md:mb-6"
+              style={rise(1)}
+            >
+              <span className="text-foreground">{siteConfig.name}</span>{" "}
+              <span aria-hidden className="text-primary">
+                /
+              </span>{" "}
+              Full Stack, React &amp; Next.js Developer
+            </span>{" "}
             <span className="block animate-rise" style={rise(2)}>
-              experiences that
-            </span>
+              Building <span className="accent-serif text-primary">digital</span>
+            </span>{" "}
             <span className="block animate-rise" style={rise(3)}>
+              experiences that
+            </span>{" "}
+            <span className="block animate-rise" style={rise(4)}>
               make an <span className="accent-serif text-primary">impact.</span>
             </span>
           </h1>
 
           <p
             className="mt-8 max-w-md animate-rise text-lg leading-relaxed text-pretty text-muted-foreground"
-            style={rise(4)}
+            style={rise(5)}
           >
             I&apos;m Dhaval Parmar, a Full Stack Developer in Surat, India. I build web and mobile products end to end, with the{" "}
             {/* Pointing at a word lights up its ring in the orbit */}
@@ -62,7 +74,7 @@ export function Hero() {
             working as one.
           </p>
 
-          <div className="mt-9 flex animate-rise flex-wrap items-center gap-x-8 gap-y-4" style={rise(5)}>
+          <div className="mt-9 flex animate-rise flex-wrap items-center gap-x-8 gap-y-4" style={rise(6)}>
             <a
               href="#projects"
               className="group inline-flex h-12 items-center gap-3 rounded-sm bg-primary px-6 text-sm font-medium text-primary-foreground transition-[background-color,gap] duration-500 hover:gap-5 hover:bg-accent"
