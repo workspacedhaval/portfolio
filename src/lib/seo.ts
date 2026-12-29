@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { projects } from "@/data/projects";
-import { skillCategories } from "@/data/skills";
 import type { Project } from "@/types";
 
 /*
@@ -58,24 +57,28 @@ export function getSiteUpdatedAt(): string {
 const personId = `${siteConfig.url}/#person`;
 const websiteId = `${siteConfig.url}/#website`;
 
-/** The full profile, for the home page, which shows all of it. */
-function personNode() {
-  const sameAs = [siteConfig.social.github, siteConfig.social.linkedin].filter((url) => url !== null);
+/**
+ * The site owner, rendered once in the root layout so every page carries the same entity.
+ * Pages point to it by `@id` instead of describing the person again.
+ */
+export function personJsonLd() {
   return {
+    "@context": "https://schema.org",
     "@type": "Person",
     "@id": personId,
     name: siteConfig.name,
-    jobTitle: siteConfig.role,
+    jobTitle: siteConfig.jobTitle,
     description: siteConfig.description,
-    url: siteConfig.url,
+    url: `${siteConfig.url}/`,
+    mainEntityOfPage: { "@id": `${siteConfig.url}/#profile` },
     address: {
       "@type": "PostalAddress",
       addressLocality: "Surat",
       addressRegion: "Gujarat",
       addressCountry: "IN",
     },
-    knowsAbout: skillCategories.flatMap((category) => category.skills.map((skill) => skill.name)),
-    ...(sameAs.length > 0 ? { sameAs } : {}),
+    knowsAbout: [...siteConfig.knowsAbout],
+    sameAs: [siteConfig.social.linkedin, siteConfig.social.github],
   };
 }
 
@@ -106,14 +109,13 @@ export function homeJsonLd() {
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": personId },
       },
-      personNode(),
     ],
   };
 }
 
 /**
- * Limited to what the page shows: `description` is built from the visible text, and the author
- * and website are named but not described, which the home page does under the same `@id`.
+ * Limited to what the page shows: `description` is built from the visible text. The author is
+ * a reference to the Person in the root layout, and the website is named but not described.
  *
  * CreativeWork describes the case study itself. SoftwareApplication is not used: Google
  * expects an offer and a rating with it, and there are none to state.
@@ -128,7 +130,7 @@ export function projectJsonLd(project: Project) {
         "@id": `${url}#case-study`,
         name: project.title,
         headline: project.seo.title,
-        description: [project.intro, ...(project.highlights ?? [])].join(" "),
+        description: [project.intro, ...(project.caseStudy?.problem ?? project.highlights ?? [])].join(" "),
         genre: project.category,
         keywords: project.tags.join(", "),
         url,
@@ -146,7 +148,6 @@ export function projectJsonLd(project: Project) {
         ],
       },
       { "@type": "WebSite", "@id": websiteId, name: siteConfig.name, url: siteConfig.url },
-      { "@type": "Person", "@id": personId, name: siteConfig.name, jobTitle: siteConfig.role, url: siteConfig.url },
     ],
   };
 }

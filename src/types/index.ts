@@ -68,6 +68,18 @@ export interface ProjectLinks {
  */
 export type ProjectKind = "web" | "mobile" | "fullstack" | "api" | "performance";
 
+/** The long text of a case study page. Every sentence must follow from the project's `description` and `tags`. */
+export interface ProjectCaseStudy {
+  /** Paragraphs: the situation, then what the project does about it. */
+  problem: string[];
+  /** One sentence each, starting with a short label and a colon. */
+  features: string[];
+  /** Introduces the `tags` list in a sentence or two. */
+  stack: string;
+  architecture: string;
+  role: string;
+}
+
 export interface Project {
   /** Stable id, also used for DOM ids. */
   id: string;
@@ -78,12 +90,14 @@ export interface Project {
   category: string;
   /** The full account and the source for every other text about the project. Not rendered itself. */
   description: string;
-  /** Opening line of the case study page. Says what the project is; `highlights` below it say what was done. Structured data uses both. */
+  /** Opening line of the case study page. Says what the project is; the sections below it say what was done. Structured data uses it too. */
   intro: string;
   /** One or two sentences for the project slider. Condense `description`; never add claims it does not make. */
   summary?: string;
+  /** Shown on the case study page in place of `highlights`. Required for a page that should be indexed. */
+  caseStudy?: ProjectCaseStudy;
   /**
-   * Optional bullet list for the case study page. Only restate work that the
+   * Optional bullet list for the case study page, used when there is no `caseStudy`. Only restate work that the
    * description already states, without repeating `intro`; never add results, metrics or claims.
    */
   highlights?: string[];

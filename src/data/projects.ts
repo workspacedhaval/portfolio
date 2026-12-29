@@ -7,6 +7,9 @@ import type { Project, ProjectKind } from "@/types";
  * the slider, the case study page, the sitemap and metadata
  * are all derived from this array.
  *
+ * A project without `noindex` needs a `caseStudy`: without the long text the page is too thin
+ * for search engines to index.
+ *
  * `links` is deliberately empty for every project: no public URLs have been
  * provided yet. Add `live` and/or `repo` only with real, public URLs.
  */
@@ -22,17 +25,30 @@ export const projects: Project[] = [
     summary:
       "Find nearby charging stations, manage charging and access EV services, on web and mobile.",
     seo: {
-      title: "EZAREV: EV Charging Platform Case Study",
+      title: "EZAREV: EV Charging App in React Native & Next.js",
       description:
-        "Case study of EZAREV, an EV charging platform for finding nearby stations and managing charging on web and mobile, using React Native, Next.js and Supabase.",
+        "EZAREV case study by Dhaval Parmar: an EV charging platform for finding nearby stations and managing charging on web and mobile, with React Native, Next.js and Supabase.",
     },
     updatedAt: "2026-12-24",
     tags: ["React Native", "Next.js", "Supabase", "EV Charging", "API Integration"],
-    highlights: [
-      "Discover nearby charging stations.",
-      "Manage the charging experience.",
-      "Access convenient EV charging services.",
-    ],
+    caseStudy: {
+      problem: [
+        "Driving an electric vehicle means planning around charging. A driver has to know where the nearest charging station is, and then needs a simple way to handle the charging itself. When those steps are spread across different places, charging takes more effort than it should.",
+        "EZAREV is an EV charging platform that brings these steps together. It helps users discover nearby charging stations, manage their charging experience and access convenient EV charging services, from a web application and from a mobile application.",
+      ],
+      features: [
+        "Station discovery: users find the charging stations that are near them.",
+        "Charging management: users manage their charging experience from the platform, instead of handling each step separately.",
+        "EV charging services: the platform gives access to convenient charging services in one place.",
+        "Web and mobile: EZAREV is available as a web application and as a mobile application, so it can be used at a desk or on the road.",
+      ],
+      stack:
+        "The mobile application is built with React Native and the web application with Next.js, so both are written in React. Supabase provides the backend and the database, and outside services are connected through API integrations.",
+      architecture:
+        "EZAREV has two clients and one backend. The React Native application and the Next.js web application both work with Supabase, so the web and the mobile application show the same data. API integrations connect the platform to the services it depends on. With one backend behind both clients, a change to the data is made once, not once for each application.",
+      role:
+        "I worked on EZAREV as a Full Stack Developer, across the web application, the mobile application and the API integrations that connect them to the backend.",
+    },
     kinds: ["web", "mobile", "api"],
     motif: "charge",
     accent: "#3ee6d0",
@@ -51,15 +67,29 @@ export const projects: Project[] = [
     seo: {
       title: "TCGMarkets: React.js to Next.js Migration",
       description:
-        "How Dhaval Parmar converted TCGMarkets from React.js to Next.js and migrated its backend, including authentication, from Firebase to Supabase.",
+        "How Dhaval Parmar converted TCGMarkets from React.js to Next.js for better performance and SEO, and migrated its backend and authentication from Firebase to Supabase.",
     },
     updatedAt: "2026-12-24",
     tags: ["Next.js", "Supabase", "Performance Optimization"],
-    highlights: [
-      "Converted an existing React.js application into Next.js for improved performance and SEO.",
-      "Migrated the backend from Firebase to Supabase, including authentication and database logic.",
-      "Managed the project independently, from architecture planning to deployment.",
-    ],
+    caseStudy: {
+      problem: [
+        "TCGMarkets was an existing React.js application with a Firebase backend. The goal was better performance and better SEO. A React.js application typically renders its pages in the browser, so a search engine or a first-time visitor has to wait for JavaScript before the content appears. Next.js can render pages on the server and send finished HTML, which helps both loading speed and search visibility.",
+        "The project had two parts: convert the frontend from React.js to Next.js, and move the backend from Firebase to Supabase, including authentication and database logic.",
+      ],
+      features: [
+        "React.js to Next.js conversion: the existing application was converted into Next.js for improved performance and SEO.",
+        "Firebase to Supabase migration: the backend was moved from Firebase to Supabase.",
+        "Authentication: authentication was migrated to Supabase together with the rest of the backend.",
+        "Database logic: the database logic was carried over from Firebase to Supabase.",
+        "Deployment: the migration was taken all the way to a deployed application.",
+      ],
+      stack:
+        "The application now runs on Next.js, with Supabase for authentication and the database. Before the migration it was a React.js application backed by Firebase. Performance optimization was a goal of the work from the start.",
+      architecture:
+        "Before the project, a React.js frontend worked with Firebase. After it, a Next.js application works with Supabase. Because the frontend and the backend both changed, the work started with architecture planning and ended with deployment.",
+      role:
+        "I managed the project independently, from architecture planning to deployment. That covered the React.js to Next.js conversion, the Firebase to Supabase migration, including authentication and database logic, and the deployment of the result.",
+    },
     kinds: ["web", "fullstack", "performance"],
     motif: "migration",
     accent: "#8fb4ff",
@@ -76,16 +106,30 @@ export const projects: Project[] = [
     summary:
       "An existing codebase I refactored independently for better structure, maintainability and performance.",
     seo: {
-      title: "Q-Plus: React.js Refactoring Case Study",
+      title: "Q-Plus: React.js Code Refactoring Case Study",
       description:
-        "Q-Plus case study: an existing React.js codebase refactored independently for better structure, maintainability, scalability and performance.",
+        "Q-Plus case study: how Dhaval Parmar independently refactored an existing React.js codebase for better structure, maintainability, scalability and performance.",
     },
     updatedAt: "2026-12-24",
     tags: ["React.js", "Code Refactoring"],
-    highlights: [
-      "Focused on code quality, performance optimization and maintainability.",
-      "Improved the application structure, scalability and overall performance.",
-    ],
+    caseStudy: {
+      problem: [
+        "Q-Plus was an existing React.js application, and the work was on its codebase. As an application grows, its code tends to become harder to change: the structure drifts, similar logic appears in several places, and each new feature takes longer than the last one. Performance often suffers along with it.",
+        "The task on Q-Plus was to improve that foundation by refactoring the existing codebase, not by starting over: improve the code quality, optimize performance, and make the application easier to maintain and to scale.",
+      ],
+      features: [
+        "Code quality: the existing codebase was refactored with a strong focus on code quality improvement.",
+        "Application structure: the refactoring was aimed at a better application structure.",
+        "Performance: performance optimization was part of the work, with the overall performance of the application as a goal.",
+        "Maintainability and scalability: the code was refactored so that it is easier to maintain and can scale.",
+      ],
+      stack:
+        "Q-Plus is a React.js application. The work was code refactoring within that stack: the code written with React.js was improved, and the application was not moved to a different technology.",
+      architecture:
+        "Refactoring changes how the code is organized, not what the application does for the people who use it. On Q-Plus the focus was the application structure. A clearer structure makes the code easier to read, makes a change safer to make, and gives the application room to scale.",
+      role:
+        "I handled the project independently, and I was responsible for the code quality improvement, the performance optimization and the maintainability of the React.js codebase. Working on it alone meant deciding what to refactor as well as doing the refactoring.",
+    },
     kinds: ["web", "performance"],
     motif: "refactor",
     accent: "#c6ef7a",
@@ -102,16 +146,31 @@ export const projects: Project[] = [
     summary:
       "A marketplace built around timed events, where registered bidders place bids on diamonds and raw diamond materials.",
     seo: {
-      title: "Diamond: Real-Time Bidding Marketplace",
+      title: "Diamond: Real-Time Bidding Marketplace in Next.js",
       description:
-        "Case study of an event-based marketplace with real-time bidding on diamonds and raw diamond materials, built with Next.js, TypeScript and MySQL.",
+        "Diamond case study by Dhaval Parmar: an event-based marketplace with real-time bidding on diamonds and raw diamond materials, built with Next.js, TypeScript and MySQL.",
     },
     updatedAt: "2026-12-24",
     tags: ["Next.js", "TypeScript", "Material UI", "MySQL", "API Integration", "Real-time Bidding"],
-    highlights: [
-      "Users create events for specific times.",
-      "Bidders register and place their bids.",
-    ],
+    caseStudy: {
+      problem: [
+        "Selling by bidding only works when everyone involved knows when the sale happens, who may bid, and what the current bid is. For diamonds and raw diamond materials, that calls for a marketplace organized around scheduled sales.",
+        "Diamond is an event-based diamond marketplace built for this. A user creates an event for a specific time, bidders register, and they place bids on diamonds and raw diamond materials. The event gives every sale a fixed moment, and registration means that the people bidding in it are known to the marketplace.",
+      ],
+      features: [
+        "Timed events: users create events for specific times.",
+        "Bidder registration: bidders register on the marketplace so that they can place bids.",
+        "Diamonds and raw materials: bids can be placed on diamonds and on raw diamond materials.",
+        "Real-time bidding: bidding on the marketplace happens in real time.",
+        "Web application: the marketplace runs in the browser, as a full stack Next.js application.",
+      ],
+      stack:
+        "The marketplace is built with Next.js and TypeScript, with Material UI for the interface and MySQL for the data. Other services are connected through API integrations.",
+      architecture:
+        "Diamond is a full stack web application. Next.js and TypeScript run the application, Material UI provides the interface components, and MySQL stores the marketplace data. The marketplace is organized around the event: an event has a set time, and bidders register and bid. Real-time bidding matters in a timed event, because a bid is only useful if the other bidders see it at once.",
+      role:
+        "I worked on Diamond as a Full Stack Developer, across the web application and its API integrations.",
+    },
     kinds: ["web", "fullstack", "api"],
     motif: "facets",
     accent: "#bdf4ff",

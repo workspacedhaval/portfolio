@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@/components/analytics/analytics";
 import { CookieConsent } from "@/components/analytics/cookie-consent";
+import { JsonLd } from "@/components/json-ld";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { siteConfig } from "@/config/site";
+import { personJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -77,6 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <CookieConsent />
           </>
         ) : null}
+        <JsonLd data={personJsonLd()} />
         <MotionProvider>{children}</MotionProvider>
         <div aria-hidden className="grain pointer-events-none fixed inset-0 z-[70]" />
       </body>
