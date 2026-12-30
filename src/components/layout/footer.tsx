@@ -1,9 +1,11 @@
 import { ArrowUp } from "lucide-react";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
+import { TrackedLink } from "@/components/analytics/tracked-link";
 import { CookieSettingsButton } from "@/components/analytics/cookie-settings-button";
 import { Container } from "@/components/ui/container";
 import { siteConfig } from "@/config/site";
+import type { AnalyticsEvent } from "@/lib/analytics";
 import { navItems } from "@/data/navigation";
 
 /** Cached so the page stays fully prerendered; refreshed daily so the year rolls over on its own. */
@@ -15,9 +17,9 @@ async function CurrentYear() {
 
 export function Footer() {
   const { github, linkedin } = siteConfig.social;
-  const socials: { label: string; href: string }[] = [];
-  if (linkedin) socials.push({ label: "LinkedIn", href: linkedin });
-  if (github) socials.push({ label: "GitHub", href: github });
+  const socials: { label: string; href: string; event: AnalyticsEvent }[] = [];
+  if (linkedin) socials.push({ label: "LinkedIn", href: linkedin, event: "linkedin_click" });
+  if (github) socials.push({ label: "GitHub", href: github, event: "github_click" });
 
   return (
     <footer className="relative overflow-hidden border-t border-line pt-14">
@@ -43,8 +45,9 @@ export function Footer() {
           <div className="flex flex-col items-start gap-3 md:col-span-3 md:items-end">
             {socials.length > 0 ? <p className="meta">Elsewhere</p> : null}
             {socials.map((social) => (
-              <a
+              <TrackedLink
                 key={social.label}
+                event={social.event}
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -52,7 +55,7 @@ export function Footer() {
               >
                 {social.label}
                 <span className="sr-only"> (opens in a new tab)</span>
-              </a>
+              </TrackedLink>
             ))}
             <a
               href="#home"

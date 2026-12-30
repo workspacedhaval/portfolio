@@ -64,7 +64,10 @@ Google Analytics 4 through `@next/third-parties` (pinned to the installed Next.j
 - **Page views** come from GA4 itself, client-side navigation included. In GA4, turn on Enhanced measurement →
   "Page changes based on browser history events", and do not send page views from code.
 - **`contact_form_submit`** is sent after the API confirms a message was saved. Events are listed in `src/lib/analytics.ts` and
-  take no parameters, so names, emails and messages cannot reach Google. Also turn off "Form interactions" in Enhanced
+  take no parameters, so names, emails and messages cannot reach Google.
+- **Link clicks**: `email_click`, `email_copy`, `linkedin_click`, `github_click`, `project_live_click` and
+  `project_source_click`. Links in server components use `TrackedLink` (`src/components/analytics/tracked-link.tsx`). The
+  project is read from the page the event was sent on. Mark the ones that matter as key events in GA4. Also turn off "Form interactions" in Enhanced
   measurement, and leave "User-provided data collection" off.
 
 ## Contact form

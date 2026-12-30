@@ -1,4 +1,5 @@
 import { ArrowUpRight, MapPin } from "lucide-react";
+import { TrackedLink } from "@/components/analytics/tracked-link";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitWords } from "@/components/motion/split-words";
 import { StaggerItem, StaggerList } from "@/components/motion/stagger";
@@ -7,6 +8,7 @@ import { LazyContactForm } from "@/components/sections/contact/lazy-contact-form
 import { Container } from "@/components/ui/container";
 import { SectionLabel } from "@/components/ui/section-label";
 import { siteConfig } from "@/config/site";
+import type { AnalyticsEvent } from "@/lib/analytics";
 
 /** "https://www.linkedin.com/in/some-name/" → "some-name": short enough never to wrap. */
 const profileName = (url: string) => url.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop() ?? url;
@@ -33,9 +35,9 @@ export function Contact() {
   const { github, linkedin } = siteConfig.social;
 
   // Only configured channels are rendered; nothing is shown for missing values.
-  const profiles: { label: string; href: string }[] = [];
-  if (linkedin) profiles.push({ label: "LinkedIn", href: linkedin });
-  if (github) profiles.push({ label: "GitHub", href: github });
+  const profiles: { label: string; href: string; event: AnalyticsEvent }[] = [];
+  if (linkedin) profiles.push({ label: "LinkedIn", href: linkedin, event: "linkedin_click" });
+  if (github) profiles.push({ label: "GitHub", href: github, event: "github_click" });
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden py-24 md:py-32">
@@ -78,12 +80,16 @@ export function Contact() {
               {email ? (
                 <StaggerItem className={rowClass}>
                   <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-5">
-                    <a href={`mailto:${email}`} className="min-w-0 transition-colors duration-300 hover:text-primary">
+                    <TrackedLink
+                      event="email_click"
+                      href={`mailto:${email}`}
+                      className="min-w-0 transition-colors duration-300 hover:text-primary"
+                    >
                       <span className={rowLabel}>Email</span>
                       <span className="mt-1 block font-display text-xl font-light tracking-[-0.02em] [overflow-wrap:anywhere]">
                         {email}
                       </span>
-                    </a>
+                    </TrackedLink>
                     <CopyEmail email={email} />
                   </div>
                   <RowAccent />
@@ -91,7 +97,8 @@ export function Contact() {
               ) : null}
               {profiles.map((profile) => (
                 <StaggerItem key={profile.label} className={rowClass}>
-                  <a
+                  <TrackedLink
+                    event={profile.event}
                     href={profile.href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -110,7 +117,7 @@ export function Contact() {
                       <ArrowUpRight className="size-4 transition-transform duration-500 ease-[var(--ease-premium)] motion-safe:group-hover:scale-125" />
                     </span>
                     <span className="sr-only">(opens in a new tab)</span>
-                  </a>
+                  </TrackedLink>
                   <RowAccent />
                 </StaggerItem>
               ))}

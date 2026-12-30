@@ -2,6 +2,7 @@
 
 import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 type State = "idle" | "copied" | "failed";
 const LABELS: Record<State, string> = { idle: "Copy", copied: "Copied", failed: "Couldn't copy" };
@@ -20,6 +21,7 @@ export function CopyEmail({ email }: { email: string }) {
     try {
       await navigator.clipboard.writeText(email);
       setState("copied");
+      trackEvent("email_copy");
     } catch {
       setState("failed");
     }
