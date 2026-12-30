@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
+import { TrackedLink } from "@/components/analytics/tracked-link";
 import { JsonLd } from "@/components/json-ld";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
@@ -189,18 +190,30 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
                   <h2 className="meta md:col-span-4">Links</h2>
                   <div className="mt-6 flex flex-wrap gap-8 md:col-span-8 md:mt-0">
                     {live ? (
-                      <a href={live} target="_blank" rel="noopener noreferrer" className="link-draw inline-flex min-h-11 items-center gap-1.5">
+                      <TrackedLink
+                        event="project_live_click"
+                        href={live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-draw inline-flex min-h-11 items-center gap-1.5"
+                      >
                         Visit {project.title}
                         <ArrowUpRight aria-hidden className="size-4" style={{ color: project.accent }} />
                         <span className="sr-only">(opens in a new tab)</span>
-                      </a>
+                      </TrackedLink>
                     ) : null}
                     {repo ? (
-                      <a href={repo} target="_blank" rel="noopener noreferrer" className="link-draw inline-flex min-h-11 items-center gap-1.5">
+                      <TrackedLink
+                        event="project_source_click"
+                        href={repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-draw inline-flex min-h-11 items-center gap-1.5"
+                      >
                         Source code
                         <ArrowUpRight aria-hidden className="size-4" style={{ color: project.accent }} />
                         <span className="sr-only">(opens in a new tab)</span>
-                      </a>
+                      </TrackedLink>
                     ) : null}
                   </div>
                 </Reveal>

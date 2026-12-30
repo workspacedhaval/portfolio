@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
  * Every statement here describes what the code does today. When the contact form, analytics
  * or a service behind them changes, change this page and its date too.
  */
-const updated = { iso: "2026-12-26", label: "26 December 2026" };
+const updated = { iso: "2026-12-30", label: "30 December 2026" };
 
 export const metadata: Metadata = pageMetadata({
   path: "/privacy",
@@ -126,6 +126,10 @@ export default function PrivacyPage() {
                   <li>the pages you open, when, and the site that led you here;</li>
                   <li>your browser, device type, screen size and language;</li>
                   <li>your IP address, as with any request to a server, and an approximate location;</li>
+                  <li>
+                    the fact that you opened or copied my email address, or followed a link to my LinkedIn or GitHub profile or to a
+                    project&apos;s live site or source code;
+                  </li>
                   <li>the fact that a contact form was sent, but not your name, email address or message.</li>
                 </ul>
                 <p>

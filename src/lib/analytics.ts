@@ -1,7 +1,18 @@
 import { getConsent, type Consent } from "@/lib/consent";
 
-/** Every custom event. They take no parameters, so personal data cannot be attached to one by mistake. */
-export type AnalyticsEvent = "contact_form_submit";
+/**
+ * Every custom event. They take no parameters, so personal data cannot be attached to one by mistake.
+ * GA4 records the page with each event, which is how a project link click is tied to its project.
+ * The privacy policy lists what is counted: change it when this list changes.
+ */
+export type AnalyticsEvent =
+  | "contact_form_submit"
+  | "email_click"
+  | "email_copy"
+  | "github_click"
+  | "linkedin_click"
+  | "project_live_click"
+  | "project_source_click";
 
 /** Google's script only recognises commands queued as an `arguments` object, not as an array. */
 const gtag: (...command: unknown[]) => void = function () {

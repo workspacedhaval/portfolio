@@ -136,7 +136,8 @@ export function CookieConsent() {
                 />
               </label>
               <p id="cookie-analytics-info" className="mt-1.5 leading-relaxed text-muted-foreground">
-                Google Analytics counts visits, pages viewed and sent contact forms, never what you write in them.{" "}
+                Google Analytics counts visits, pages viewed, clicks on my contact and project links, and sent contact forms, never
+                what you write in them.{" "}
                 <a
                   href="https://policies.google.com/technologies/partner-sites"
                   target="_blank"
