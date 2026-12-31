@@ -21,6 +21,7 @@ export const metadata: Metadata = pageMetadata({
   description: siteConfig.description,
   keywords: siteConfig.keywords,
   type: "website",
+  image: siteConfig.photo,
 });
 
 export default function HomePage() {

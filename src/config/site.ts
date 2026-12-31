@@ -40,14 +40,17 @@ export const siteConfig = {
   knowsAbout: ["React.js", "Next.js", "Node.js", "TypeScript", "JavaScript", "MERN Stack"],
   location: "Surat, India",
   url: siteUrl,
-  title: "Dhaval Parmar | Full Stack, React & Next.js Developer",
+  title: "Dhaval Parmar | Portfolio – Full Stack Developer, Surat",
+  /** Profile photo in `public/`. The file name and alt text carry the name for image search. */
+  photo: { src: "/dhaval-parmar.png", width: 1106, height: 1422, alt: "Dhaval Parmar" },
   /** "3+ years" counts from October 2023, the first role in `data/experience.ts`. */
   description:
     "Dhaval Parmar is a Full Stack Developer with 3+ years of experience in React.js, Next.js, Node.js and the MERN stack, building scalable web and mobile apps.",
   /** ISO date of the last meaningful home page content change. Used in the sitemap and structured data. */
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-31",
   keywords: [
     "Dhaval Parmar",
+    "Dhaval Parmar Portfolio",
     "Dhaval Parmar Full Stack Developer",
     "Dhaval Parmar React Developer",
     "Dhaval Parmar Next.js Developer",
