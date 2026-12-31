@@ -23,15 +23,18 @@ interface PageMetadataInput {
   type: "website" | "article";
   /** Ask search engines to leave the page out of results. Links on it are still followed. */
   noindex?: boolean;
+  /** Social image. Overrides the route's `opengraph-image.tsx`. */
+  image?: { src: string; width: number; height: number; alt: string };
 }
 
 /**
  * Metadata for a page. Next.js replaces nested objects such as
  * `openGraph` instead of merging them, so each page needs the full set.
  * Canonical and robots stay out of the root layout because the 404 page would inherit them.
- * Social images come from the `opengraph-image.tsx` files.
+ * Social images come from the `opengraph-image.tsx` files unless `image` is given.
  */
-export function pageMetadata({ path, title, description, keywords, type, noindex = false }: PageMetadataInput): Metadata {
+export function pageMetadata({ path, title, description, keywords, type, noindex = false, image }: PageMetadataInput): Metadata {
+  const images = image && [{ url: image.src, width: image.width, height: image.height, alt: image.alt }];
   return {
     title: { absolute: title },
     description,
@@ -44,8 +47,9 @@ export function pageMetadata({ path, title, description, keywords, type, noindex
           follow: true,
           googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
         },
-    openGraph: { type, locale: "en_US", url: path, siteName: siteConfig.name, title, description },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { type, locale: "en_US", url: path, siteName: siteConfig.name, title, description, ...(images && { images }) },
+    // The small card crops to a square, which keeps a portrait photo's face in frame.
+    twitter: { card: images ? "summary" : "summary_large_image", title, description, ...(images && { images }) },
   };
 }
 
@@ -67,6 +71,14 @@ export function personJsonLd() {
     "@type": "Person",
     "@id": personId,
     name: siteConfig.name,
+    image: {
+      "@type": "ImageObject",
+      url: absoluteUrl(siteConfig.photo.src),
+      contentUrl: absoluteUrl(siteConfig.photo.src),
+      width: siteConfig.photo.width,
+      height: siteConfig.photo.height,
+      caption: siteConfig.photo.alt,
+    },
     jobTitle: siteConfig.jobTitle,
     description: siteConfig.description,
     url: `${siteConfig.url}/`,

@@ -28,21 +28,18 @@ export function Hero() {
             Available for exciting opportunities
           </p>
 
-          <h1
-            id="hero-title"
-            className="mt-6 font-display text-[clamp(2.75rem,6.2vw,5.6rem)] leading-[0.92] font-light tracking-[-0.045em] text-balance"
-          >
-            {/* Name and role lead the page's main heading for search engines; styled as a kicker so the headline keeps its weight. */}
-            <span
-              className="meta mb-5 block animate-rise text-[0.72rem] leading-relaxed font-normal text-pretty md:mb-6"
-              style={rise(1)}
-            >
-              <span className="text-foreground">{siteConfig.name}</span>{" "}
-              <span aria-hidden className="text-primary">
-                /
-              </span>{" "}
-              Full Stack, React &amp; Next.js Developer
+          {/* The name alone is the page's main heading; styled as a kicker so the headline keeps its weight. */}
+          <div className="meta mt-6 animate-rise text-[0.72rem] leading-relaxed font-normal text-pretty" style={rise(1)}>
+            <h1 id="hero-title" className="inline text-foreground">
+              {siteConfig.name}
+            </h1>{" "}
+            <span aria-hidden className="text-primary">
+              /
             </span>{" "}
+            <p className="inline">Full Stack, React &amp; Next.js Developer</p>
+          </div>
+
+          <p className="mt-5 font-display text-[clamp(2.75rem,6.2vw,5.6rem)] leading-[0.92] font-light tracking-[-0.045em] text-balance md:mt-6">
             <span className="block animate-rise" style={rise(2)}>
               Building <span className="accent-serif text-primary">digital</span>
             </span>{" "}
@@ -52,7 +49,7 @@ export function Hero() {
             <span className="block animate-rise" style={rise(4)}>
               make an <span className="accent-serif text-primary">impact.</span>
             </span>
-          </h1>
+          </p>
 
           <p
             className="mt-8 max-w-md animate-rise text-lg leading-relaxed text-pretty text-muted-foreground"
